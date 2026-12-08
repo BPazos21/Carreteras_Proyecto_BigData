@@ -8,29 +8,23 @@ La DGT no publica coordenadas. Cada accidente con carretera y punto kilométrico
 Si la carretera no tiene hitos o el PK cae fuera de ellos, el accidente se guarda sin posición.
 """
 import csv, glob, math
-from datetime import date
 
 import psycopg2.extras
 
-from ..config import INCIDENCIAS, fecha_minima
+from ..config import INCIDENCIAS
 from ..util import hav, log
 
 AJUSTE_MAX_M = 1000   # distancia máxima para ajustar el punto a la carretera
 
 
 def leer_accidentes():
-    """Accidentes del CSV más reciente, solo los de los últimos 5 años (por el 1 del mes del accidente)."""
+    """Todos los accidentes del CSV más reciente (sin límite de antigüedad)."""
     ficheros = sorted(glob.glob(f"{INCIDENCIAS}/accidentes_dgt_acoruna_*.csv"))
     if not ficheros:
         log("  accidentes: no hay ficheros")
         return []
     with open(ficheros[-1], encoding="utf-8-sig") as fh:
-        filas = list(csv.DictReader(fh, delimiter=";"))
-    lim = fecha_minima()
-    dentro = [r for r in filas if date(int(r["anio"]), int(r["mes"]), 1) >= lim]
-    if len(dentro) < len(filas):
-        log(f"  accidentes: {len(filas) - len(dentro)} descartados por ser anteriores a {lim}")
-    return dentro
+        return list(csv.DictReader(fh, delimiter=";"))
 
 
 def _proyectar(p, a, b):

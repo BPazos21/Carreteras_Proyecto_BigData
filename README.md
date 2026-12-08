@@ -143,13 +143,4 @@ docker compose down -v && docker compose up -d --build
 
 ## Antigüedad de los datos
 
-La carga solo admite datos de los **últimos 5 años** (`ANTIGUEDAD_MAX_ANIOS` y `fecha_minima()` en `app/config.py`). Cada registro se compara por el **inicio** de su periodo:
-
-| Datos | Fecha que se compara |
-|---|---|
-| inversiones | fecha de publicación o, si solo hay año, el 1 de enero del ejercicio |
-| accidentes | el día 1 del mes del accidente (la DGT no publica el día) |
-| obras | fecha de inicio |
-| aforos | el 1 de enero del año de la IMD |
-
-Hoy (diciembre de 2026) el límite es diciembre de 2021, y todos los datos actuales cumplen. **A partir del 2 de enero de 2027 los aforos del Estado (IMD 2022) quedarán fuera** y habrá que sustituirlos por un mapa de tráfico más reciente del Ministerio.
+La carga **no descarta ningún dato por su antigüedad**: todo lo que hay en los ficheros de `datos/fuentes/` se carga y se ve en la web, sea del año que sea. El criterio de los últimos 5 años solo se usó al **buscar** las fuentes (ver [docs/fuentes.md](docs/fuentes.md)).

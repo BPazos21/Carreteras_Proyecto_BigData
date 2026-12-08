@@ -1,24 +1,19 @@
 """Carga de obras_activas desde /incidencias/dgt_obras_carreteras_acoruna_*.csv (DGT, DATEX II)."""
 import csv, glob
-from datetime import datetime
 
 import psycopg2.extras
 
-from ..config import INCIDENCIAS, fecha_minima
+from ..config import INCIDENCIAS
 from ..util import log, num
 
 
 def leer_obras():
-    """Obras del CSV más reciente, sin las que empezaron hace más de 5 años."""
+    """Todas las obras del CSV más reciente (sin límite de antigüedad)."""
     obras = []
     for f in sorted(glob.glob(f"{INCIDENCIAS}/dgt_obras_carreteras_acoruna_*.csv"))[-1:]:  # el más reciente
         with open(f, encoding="utf-8-sig") as fh:
             obras.extend(csv.DictReader(fh, delimiter=";"))
-    lim = fecha_minima()
-    dentro = [r for r in obras if not r["inicio"] or datetime.fromisoformat(r["inicio"]).date() >= lim]
-    if len(dentro) < len(obras):
-        log(f"  obras: {len(obras) - len(dentro)} descartadas por haber empezado antes de {lim}")
-    return dentro
+    return obras
 
 
 def cargar_obras(cur, obras, red):

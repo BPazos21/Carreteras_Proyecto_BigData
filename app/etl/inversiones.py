@@ -5,14 +5,12 @@ Entradas: /datos/procesado/obras_contratos_carreteras_interurbanas_acoruna_*.csv
           y placsp_carreteras_acoruna.csv si existe.
 """
 import csv, glob, os, re
-from datetime import date
-
 from decimal import Decimal
 
 import psycopg2.extras
 
 from .limpieza import limpiar
-from ..config import INVERSION, fecha_minima
+from ..config import INVERSION
 from ..util import codigos_de, concellos_en, hav, log, num
 
 PK_RANGE_RE = re.compile(r"P\.?[QK]\.?\s*(\d+)\+(\d+)\s*(?:-|ao|al|a|hasta)\s*(?:P\.?[QK]\.?\s*)?(\d+)\+(\d+)", re.I)
@@ -78,12 +76,7 @@ def leer_inversiones():
     if con_pk:
         log(f"  inversiones: {len(con_pk)} contratos oficiales con PK descartados")
         acts = [a for a in acts if not (a["origen"] == "oficial" and a["pk"])]
-    # antigüedad máxima: fecha de publicación o, si solo hay año, el 1 de enero de ese ejercicio
-    lim = fecha_minima()
-    dentro = [a for a in acts if (a["fecha"] or date(a["ejercicio"], 1, 1)) >= lim]
-    if len(dentro) < len(acts):
-        log(f"  inversiones: {len(acts) - len(dentro)} descartadas por ser anteriores a {lim}")
-    return dentro
+    return acts
 
 
 def tramos_de(a, tramos, pkpts):

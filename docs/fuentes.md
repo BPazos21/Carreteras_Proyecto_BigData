@@ -12,7 +12,7 @@ datos/
 └── extraccion/      extraer_accidentes.py, extraer_aforos.py
 ```
 
-**Antigüedad máxima: 5 años.** La carga solo admite datos de los últimos 5 años (`ANTIGUEDAD_MAX_ANIOS` en `app/config.py`).
+**Antigüedad: criterio de búsqueda.** Al buscar las fuentes se eligieron datos de los últimos 5 años. La carga no aplica ningún límite: todo lo que hay en los ficheros se carga y se muestra.
 
 ## Red viaria del IGN
 
@@ -75,9 +75,9 @@ python datos/extraccion/extraer_accidentes.py /tmp/dic.xlsx /tmp/a22.xlsx /tmp/a
 - **El municipio solo viene en los de 5.000 habitantes o más** (`municipio_ine`). En los más pequeños la DGT deja el código vacío.
 - **Solo accidentes con víctimas**: los que solo causan daños materiales no se registran.
 
-### Límite de antigüedad
+### Antigüedad
 
-El proyecto solo carga datos de los **últimos 5 años** (`ANTIGUEDAD_MAX_ANIOS` en `app/config.py`). Los ficheros de la DGT de 2021 y anteriores quedan fuera; si se añadieran, la carga descartaría las filas más antiguas.
+Se extrajeron los años 2022–2024 porque la búsqueda se limitó a los últimos 5 años. La carga no filtra por fecha: si se añaden ficheros de la DGT de 2021 o anteriores, sus accidentes se cargan y se ven igual que los demás.
 
 ## Tráfico (IMD)
 

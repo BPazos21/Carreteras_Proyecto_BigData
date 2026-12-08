@@ -1,6 +1,5 @@
 """Configuración: rutas de entrada (montadas por docker compose), conexión y constantes."""
 import os
-from datetime import date
 
 # ---- conexión y arranque
 DSN = os.environ.get("DATABASE_URL")                 # la define docker-compose.yml; util.conectar() avisa si falta
@@ -16,21 +15,6 @@ INVERSION = f"{FUENTES}/inversion"                  # inversiones (oficiales y a
 TRAFICO = f"{FUENTES}/trafico"                      # aforos de tráfico
 INCIDENCIAS = f"{FUENTES}/dgt"                      # accidentes con víctimas y obras activas (DGT)
 MODELOS = "/modelos"                                # modelo de predicción entrenado (volumen persistente)
-
-# ---- antigüedad máxima de los datos
-# Solo se cargan datos de los últimos 5 años. Cada registro se compara por el INICIO de su periodo
-# (fecha exacta si la hay; si no, el 1 de su mes o el 1 de enero de su año), así nada es más antiguo que el límite.
-ANTIGUEDAD_MAX_ANIOS = 5
-
-
-def fecha_minima(hoy=None):
-    """Fecha más antigua admitida: hoy menos ANTIGUEDAD_MAX_ANIOS años (el 29 de febrero pasa al 28)."""
-    hoy = hoy or date.today()
-    try:
-        return hoy.replace(year=hoy.year - ANTIGUEDAD_MAX_ANIOS)
-    except ValueError:
-        return hoy.replace(year=hoy.year - ANTIGUEDAD_MAX_ANIOS, day=28)
-
 
 # ---- base de datos
 TABLAS = ("municipios", "carreteras", "carretera_municipio", "tramos_definitiva", "tramos_definitiva_ign",

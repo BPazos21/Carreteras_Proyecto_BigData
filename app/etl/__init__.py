@@ -9,7 +9,7 @@ Orden (cada paso necesita los ids del anterior):
 
 Inversiones, obras, accidentes y aforos solo se relacionan con tramos_definitiva; los municipios solo con carreteras.
 
-Solo se cargan datos de los últimos 5 años (config.ANTIGUEDAD_MAX_ANIOS): cada lector descarta los anteriores.
+No hay límite de antigüedad: se cargan todos los registros de cada fichero, sean del año que sean.
 
 Se puede lanzar sola, sin regenerar el mapa:  docker compose exec app python3 -m app.etl
 """
@@ -18,7 +18,7 @@ from .inversiones import cargar_inversiones, leer_inversiones
 from .obras import cargar_obras, leer_obras
 from .red import cargar_mapa, cargar_municipios
 from .trafico import cargar_trafico
-from ..config import TABLAS, fecha_minima
+from ..config import TABLAS
 from ..util import log
 
 
@@ -29,7 +29,7 @@ def cargar(conn, forzar=False):
         if cur.fetchone()[0] and not forzar:
             log("la base de datos ya tiene datos: no se recarga (RECARGAR=1 o POST /api/recargar para forzarlo)")
             return
-        log(f"cargando CSV y GPKG en PostgreSQL (datos desde {fecha_minima()})...")
+        log("cargando CSV y GPKG en PostgreSQL...")
         cur.execute(f"TRUNCATE {', '.join(TABLAS)} RESTART IDENTITY CASCADE")
         acts, obras, accs = leer_inversiones(), leer_obras(), leer_accidentes()
         # carreteras cuya forma hace falta: las de inversiones a localizar y las de accidentes a situar

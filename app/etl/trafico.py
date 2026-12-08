@@ -5,11 +5,10 @@ Entradas: /trafico/aforos_estado_mitma_*_acoruna.csv (Ministerio, IMD por tramo 
           /trafico/aforos_xunta_*.csv               (Xunta, IMD por estación)
 """
 import csv, glob, os, re
-from datetime import date
 
 import psycopg2.extras
 
-from ..config import DIST_AFORO_EN_TRAMO, IMD_SIN_AFORO, NIVELES, TRAFICO, fecha_minima
+from ..config import DIST_AFORO_EN_TRAMO, IMD_SIN_AFORO, NIVELES, TRAFICO
 from ..util import log
 
 
@@ -26,10 +25,6 @@ def leer_csv_trafico(patron):
         log(f"  tráfico: no hay ficheros {patron}")
         return [], None
     anio = int(re.search(r"_(\d{4})", os.path.basename(ficheros[-1])).group(1))
-    # antigüedad máxima: una IMD anual cuenta desde el 1 de enero de su año
-    if date(anio, 1, 1) < fecha_minima():
-        log(f"  tráfico: {os.path.basename(ficheros[-1])} descartado (datos de {anio}, anteriores a {fecha_minima()})")
-        return [], anio
     with open(ficheros[-1], encoding="utf-8-sig") as fh:
         filas = list(csv.DictReader(fh, delimiter=";"))
     return filas, anio

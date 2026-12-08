@@ -8,7 +8,7 @@ Web tool that creates a road map with traffic, accidentes, inversion index, inve
 ./datos/ Raw and treated data with python to extract it
 ./db/ 4 Sql archives for creating database tables
 ./docs Documentation
-./web/ Java and css archvies for web creation and handling
+./web/ JavaScript and css archvies for web creation and handling
 
 # Commands
 
@@ -22,10 +22,10 @@ Run these in the core folder
 # Conventions
 
 Use docker compose as main way to start the environment
-Use ./env for credentials
+Use .env for credentials
 Document the units of each variable and validate the data before acting
 
 # Quirks
 
-The inphraestructure is with PostgreSQL, Python and Nginx, all built in docker containers.
+The infrastructure is with PostgreSQL, Python and Nginx, all built in docker containers.
 Dont confuse the predictive model for inversion with the inversion index

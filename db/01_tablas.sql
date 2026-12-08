@@ -142,7 +142,7 @@ CREATE TABLE obra_tramo (
 CREATE INDEX obra_tramo_tramo_idx ON obra_tramo (tramo_id);
 
 -- ------------------------------------------------------------------ accidentes (incidencias)
--- Accidentes con víctimas de la DGT (microdatos 2022-2024, solo los últimos 5 años). La DGT no da coordenadas:
+-- Accidentes con víctimas de la DGT (microdatos 2022-2024). La DGT no da coordenadas:
 -- se sitúan en su carretera con el PK y los hitos kilométricos del IGN (tramo_id/lat/lon vacíos si no se puede).
 CREATE TABLE accidentes (
     accidente_id    serial  PRIMARY KEY,
